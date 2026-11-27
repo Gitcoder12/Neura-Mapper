@@ -40,3 +40,9 @@ This section supplements the maintainer-authored README above; it does not repla
 - Finding a low-cost path through a 3D anatomical grid
 - Routing around regions marked as obstacles
 - Comparing alternative paths in a simulated surgical-planning environment
+
+---
+
+## Repository navigation
+
+[Alphabetical file index](FILE_INDEX.md)
