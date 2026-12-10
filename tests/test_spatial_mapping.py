@@ -1,7 +1,11 @@
 """Regression and use-case tests for 3D routing."""
+import runpy
+from pathlib import Path
+
 import pytest
 from neuro_router import NeuroMapper
 from pathfinder import AStarRouter
+from routing_core import GridRouter3D
 
 @pytest.mark.parametrize("factory", [lambda: NeuroMapper(), lambda: AStarRouter((10, 10, 10))])
 def test_invalid_endpoints_are_rejected(factory):
@@ -43,12 +47,12 @@ def test_invalid_grid_dimensions_are_rejected():
         AStarRouter((10, 10))
 
 def test_astar_and_dijkstra_find_equal_optimal_cost():
-    router = AStarRouter((8, 8, 3), warning_cost=5)
+    router = GridRouter3D((8, 8, 3), warning_cost=5)
     for x in range(2, 6):
         router.classify_region((x, 3, 1), 1)
-    astar = router._router.find_path((0, 0, 1), (7, 7, 1), algorithm="astar")
+    astar = router.find_path((0, 0, 1), (7, 7, 1), algorithm="astar")
     astar_cost = router.last_search_stats["path_cost"]
-    dijkstra = router._router.find_path((0, 0, 1), (7, 7, 1), algorithm="dijkstra")
+    dijkstra = router.find_path((0, 0, 1), (7, 7, 1), algorithm="dijkstra")
     dijkstra_cost = router.last_search_stats["path_cost"]
     assert astar is not None and dijkstra is not None
     assert astar_cost == dijkstra_cost
@@ -65,3 +69,13 @@ def test_search_statistics_are_exposed():
     assert router.find_path((0, 0, 0), (4, 4, 4))
     assert router.last_search_stats["expanded"] > 0
     assert router.last_search_stats["path_cost"] == 12
+
+
+def test_documented_use_case_executes_successfully(capsys):
+    demo_path = Path(__file__).parents[1] / "examples" / "safe_route_demo.py"
+    namespace = runpy.run_path(str(demo_path), run_name="safe_route_demo_test")
+    namespace["main"]()
+    output = capsys.readouterr().out
+    assert "Route found:" in output
+    assert "Search statistics:" in output
+    assert "Simulation only" in output
