@@ -46,3 +46,16 @@ This section supplements the maintainer-authored README above; it does not repla
 ## Repository navigation
 
 [Alphabetical file index](FILE_INDEX.md)
+
+## Engineering magazines & research journals
+
+**Engineering and science magazines**
+- [IEEE Spectrum](https://spectrum.ieee.org/) — medical technology, robotics and imaging.
+- [New Scientist](https://www.newscientist.com/) — neuroscience and scientific developments.
+
+**Peer-reviewed research**
+- [IEEE Transactions on Medical Imaging](https://www.embs.org/tmi/) — medical imaging methods.
+- [Medical Image Analysis](https://www.sciencedirect.com/journal/medical-image-analysis) — image computing and analysis.
+- [Journal of Neural Engineering](https://iopscience.iop.org/journal/1741-2552) — neural engineering research.
+
+**Safety boundary:** these are research references only. Neura-Mapper is not a clinically validated device or a substitute for qualified neurosurgical planning, review or approved clinical systems. Preserve coordinate-frame, registration and dataset provenance.
